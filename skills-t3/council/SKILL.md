@@ -9,11 +9,11 @@ argument-hint: "[members] [effort] [full send] [request]"
 ## Members
 
 - Opus 5.5 (`claudeAgent` / `claude-opus-5-5`)
-- GPT-6.1 Sol (`codex` / `gpt-6.1-sol`)
-- GPT-6 Astra (`codex` / `gpt-6-astra`)
+- GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)
+- GPT-6.2 Astra (`codex` / `gpt-6.2-astra`)
 - Fable 5.2 (`claudeAgent` / `claude-fable-5-2`), only when the user requests it
 
-Run every member at medium effort unless the user requests another level. If
+Run every member at high effort unless the user requests another level. If
 the user names members, use those.
 
 Run every member through T3 Code's orchestrator, whichever harness you are:
