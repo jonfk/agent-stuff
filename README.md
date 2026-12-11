@@ -1,7 +1,7 @@
 
 ## Skills
 
-The repository contains 22 tracked skills: 20 broadly useful skills under `skills/`
+The repository contains 23 tracked skills: 21 broadly useful skills under `skills/`
 and 2 host-specific variants under `skills-t3/` and `skills-non-t3/`. See
 [Installing skills](#installing-skills) for how each host selects them.
 
@@ -49,6 +49,7 @@ update procedure and dependency review.
 | Skill | Codex invocation | Origin |
 | --- | --- | --- |
 | [`anthropic-frontend-design`](skills/anthropic-frontend-design) | Implicit | [anthropics/skills @ `3337550`](https://github.com/anthropics/skills/tree/33375500bcea98d610eb30ce10ac4e59b89c390d/skills/frontend-design); split `2aa4de6`; locally renamed |
+| [`bearings`](skills/bearings) | Implicit | Local |
 | [`codebase-design`](skills/codebase-design) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design); split `d3da840` |
 | [`create-design-doc`](skills/create-design-doc) | **Manual-only** | Local |
 | [`domain-modeling`](skills/domain-modeling) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling); split `582e630` |
