@@ -1,70 +1,137 @@
 # Vendored Code
 
-## Update cohorts
+## Matt Pocock skills
 
-### Matt Pocock architecture suite
-
-The following skills form one cooperating architecture workflow and are vendored
-directly from [`mattpocock/skills`](https://github.com/mattpocock/skills):
-
-- `skills/improve-codebase-architecture`
-- `skills/codebase-design`
-- `skills/domain-modeling`
-- `skills/grilling`
+Every skill from [`mattpocock/skills`](https://github.com/mattpocock/skills) is
+one update group: the members call each other by name, so they share one upstream
+commit and are updated together.
 
 - Upstream: https://github.com/mattpocock/skills.git
 - Ref: `main`
-- Pinned upstream commit: `bbadaa631c37af594e5a05c9cefacd9956136b18`
+- Pinned upstream commit: `6634aff3416b6cd9cc6ac825ab68349096ff35eb`
+- Mode: `--squash`
 - Update policy: **atomic**
 
-Each member remains a separate subtree because it comes from a different upstream
-subdirectory, but the four members are one update cohort. Fetch upstream once,
-split every member from the same fetched commit, apply and review all four subtree
-updates together, and commit them as one change. Refresh the pinned commit above
-and every member's subtree metadata in this file and `README.md`.
+Each member is a separate subtree of one upstream subdirectory. Do not advance
+one alone. If a member needs a different upstream commit, document it as a local
+fork and remove it from this group first.
 
-Do not advance one member independently. Narrow, documented packaging overlays
-such as invocation policy may remain in the cohort and must be preserved after
-updates. If a member needs behavioral changes or a different upstream pin,
-document it as a local fork and remove it from this cohort first.
+| Local path | Upstream directory | Split commit | Local overlay |
+| --- | --- | --- | --- |
+| `skills/codebase-design` | [`skills/engineering/codebase-design`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design) | `d3da840d40e7a14b6c73850d51bc5b829ce743bb` | No |
+| `skills/domain-modeling` | [`skills/engineering/domain-modeling`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/domain-modeling) | `8e8b67cb0026b7aa5b317f384dd9b884bbf6b406` | No |
+| `skills/grill-with-docs` | [`skills/engineering/grill-with-docs`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/grill-with-docs) | `70b6090e254b07cf376a40033d44bcf6cff9fff4` | No |
+| `skills/grilling` | [`skills/productivity/grilling`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling) | `c8634be11932bd3dd4677767fd8a965991cf30af` | No |
+| `skills/handoff` | [`skills/productivity/handoff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff) | `df65ba8f5890ab95ae60edd7036d2d82813436df` | No |
+| `skills/improve-codebase-architecture` | [`skills/engineering/improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture) | `63bc08eda783ab2f30fcf4fbf9ad3bd04bbc4c43` | No |
+| `skills/pr` | [`skills/engineering/pr`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/pr) | `f938d8e24360d25a1f21a27f138865c441a11688` | [Yes](#local-overlays) |
+| `skills/prototype` | [`skills/engineering/prototype`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype) | `27ed052da592ff0f35e69f3de31f649ff9d487e3` | No |
+| `skills/retro` | [`skills/engineering/retro`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/retro) | `39654f915298a2de74b1e98212b044a2f4b021b8` | No |
+| `skills/tdd` | [`skills/engineering/tdd`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd) | `b420ff94258e9dbf43d4ceb01cd1cee417022def` | No |
+| `skills/writing-for-agents` | [`skills/productivity/writing-for-agents`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/writing-for-agents) | `3bbd7f45e1f82a3846162d7c9134f00a55bc799f` | No |
+| `skills-wayfinder/implement` | [`skills/engineering/implement`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement) | `6f5daf9c8b0456b66900817b6ecd6b9e844c4fb2` | [Yes](#local-overlays) |
+| `skills-wayfinder/implement-spec` | [`skills/engineering/implement-spec`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement-spec) | `7e261c6b3a427043d47dbd074f4ed13ae87825d8` | [Yes](#local-overlays) |
+| `skills-wayfinder/mattpocock-code-review` | [`skills/engineering/code-review`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review) | `3b1642e13d94fc055eabb4e8f134d22ba0f854c7` | [Yes](#local-overlays) |
+| `skills-wayfinder/research` | [`skills/engineering/research`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/research) | `e6d705d3c050629a895bd284ab470112135829f8` | No |
+| `skills-wayfinder/setup-matt-pocock-skills` | [`skills/engineering/setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/setup-matt-pocock-skills) | `b92ae2417fbbb38d678cd17cef492a208ae726ef` | No |
+| `skills-wayfinder/to-spec` | [`skills/engineering/to-spec`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec) | `f4c20c61e230caff409204689124a9e2504f29cd` | No |
+| `skills-wayfinder/to-tickets` | [`skills/engineering/to-tickets`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets) | `b14267322b78345350da9e50f07d1361d18f2b58` | No |
+| `skills-wayfinder/wayfinder` | [`skills/engineering/wayfinder`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/wayfinder) | `4a438b220fac4c89c6b3b142ee5faa263223301d` | No |
 
-### Matt Pocock retro pair
+### Update
 
-`retro` loads `writing-for-agents` on every run, so the two skills are vendored
-together from [`mattpocock/skills`](https://github.com/mattpocock/skills):
-
-- `skills/retro`
-- `skills/writing-for-agents`
-
-- Upstream: https://github.com/mattpocock/skills.git
-- Ref: `main`
-- Pinned upstream commit: `59db609eb1e18aaf59b63284d0e52255aff0c63c`
-- Update policy: **atomic**
-
-`retro`'s first step invokes the `writing-for-agents` skill, and it uses that
-skill's definitions to judge no-op instructions and skills before it writes
-anything. Upstream declines to make that load lazy (see
-[`.out-of-scope/lazy-load-writing-for-agents.md`](https://github.com/mattpocock/skills/blob/59db609eb1e18aaf59b63284d0e52255aff0c63c/.out-of-scope/lazy-load-writing-for-agents.md)).
-Split both members from the same fetched commit, review both subtree updates
-together, and commit them as one change. Refresh the pinned commit above and
-both members' subtree metadata in this file and `README.md`.
-
-Do not advance one member independently, and do not remove `writing-for-agents`
-while `retro` remains vendored. This pair is independent of the architecture
-suite and may use a different upstream pin.
-
-To update the pair:
+Run from the repo root with a clean working tree. A member whose upstream
+directory has not changed is reported as already at its commit and skipped.
 
 ```bash
-git fetch https://github.com/mattpocock/skills.git main
-git worktree add --detach /private/tmp/mattpocock-skills-retro FETCH_HEAD
-git -C /private/tmp/mattpocock-skills-retro subtree split -P skills/engineering/retro HEAD -b tmp-mattpocock-retro-split
-git -C /private/tmp/mattpocock-skills-retro subtree split -P skills/productivity/writing-for-agents HEAD -b tmp-mattpocock-writing-for-agents-split
-git subtree pull --prefix=skills/retro /private/tmp/mattpocock-skills-retro tmp-mattpocock-retro-split --squash
-git subtree pull --prefix=skills/writing-for-agents /private/tmp/mattpocock-skills-retro tmp-mattpocock-writing-for-agents-split --squash
-git worktree remove /private/tmp/mattpocock-skills-retro
-git branch -D tmp-mattpocock-retro-split tmp-mattpocock-writing-for-agents-split
+bash <<'UPDATE'
+set -euo pipefail
+upstream=$(mktemp -d)
+git clone --quiet https://github.com/mattpocock/skills.git "$upstream"
+pin=$(git -C "$upstream" rev-parse HEAD)
+while read -r prefix dir; do
+  name=${prefix##*/}
+  git -C "$upstream" subtree split -q -P "$dir" HEAD -b "split-$name"
+  git subtree pull --prefix="$prefix" "$upstream" "split-$name" --squash \
+    -m "chore($name): update subtree from mattpocock/skills ${pin:0:7}" </dev/null
+done <<'MEMBERS'
+skills/codebase-design skills/engineering/codebase-design
+skills/domain-modeling skills/engineering/domain-modeling
+skills/grill-with-docs skills/engineering/grill-with-docs
+skills/grilling skills/productivity/grilling
+skills/handoff skills/productivity/handoff
+skills/improve-codebase-architecture skills/engineering/improve-codebase-architecture
+skills/pr skills/engineering/pr
+skills/prototype skills/engineering/prototype
+skills/retro skills/engineering/retro
+skills/tdd skills/engineering/tdd
+skills/writing-for-agents skills/productivity/writing-for-agents
+skills-wayfinder/implement skills/engineering/implement
+skills-wayfinder/implement-spec skills/engineering/implement-spec
+skills-wayfinder/mattpocock-code-review skills/engineering/code-review
+skills-wayfinder/research skills/engineering/research
+skills-wayfinder/setup-matt-pocock-skills skills/engineering/setup-matt-pocock-skills
+skills-wayfinder/to-spec skills/engineering/to-spec
+skills-wayfinder/to-tickets skills/engineering/to-tickets
+skills-wayfinder/wayfinder skills/engineering/wayfinder
+MEMBERS
+echo "pinned commit: $pin"
+git -C "$upstream" for-each-ref --format='%(refname:short) %(objectname)' 'refs/heads/split-*'
+rm -rf "$upstream"
+UPDATE
 ```
+
+It stops at the first merge conflict, which is expected only in a member with a
+local overlay. Resolve and commit it, then run the block again.
+
+Afterwards, review the changes, check the overlays below are intact, and refresh
+the pinned commit and split commits here and the pin in `README.md`.
+
+### Local overlays
+
+All other files are imported unchanged. Preserve these after updates:
+
+- `skills/pr`: the Evidence section's screenshot line in `SKILL.md` asks for
+  screenshots of visual changes whenever tools allow, and to tell the user when
+  no screenshot tool is available.
+- `skills-wayfinder/mattpocock-code-review`: upstream's `code-review`, renamed so
+  it does not replace Claude Code's built-in `/code-review`.
+  - The directory, the `name` in `SKILL.md` and the display name in
+    `agents/openai.yaml` carry the new name.
+  - The `description` is narrowed so models do not pick it for ordinary reviews.
+  - Both sub-agent briefs end by forbidding further review skills or agents.
+    Upstream documents an open bug where the sub-agents invoke the skill again.
+- `skills-wayfinder/implement` and `skills-wayfinder/implement-spec`: the review
+  step calls `mattpocock-code-review` instead of `code-review`.
+
+### Dependencies
+
+Skills a member calls by name:
+
+| Skill | Calls |
+| --- | --- |
+| `improve-codebase-architecture` | `codebase-design`, `grilling`, `domain-modeling` |
+| `grill-with-docs` | `grilling`, `domain-modeling` |
+| `tdd` | `codebase-design` |
+| `retro` | `writing-for-agents` |
+| `wayfinder` | `grilling`, `domain-modeling`, `prototype`, `research` |
+| `implement`, `implement-spec` | `tdd`, `mattpocock-code-review` |
+
+- `skills-wayfinder` calls into `skills`, never the reverse, so it can be left
+  out of a host's profile but not installed without `skills`.
+- `research` and `mattpocock-code-review` must stay model-invocable: other skills
+  call them, which `disable-model-invocation: true` would block.
+- `wayfinder`, `to-spec`, `to-tickets`, `implement-spec` and
+  `mattpocock-code-review` read the issue tracker doc that
+  `setup-matt-pocock-skills` writes into each repo.
+- `to-spec` and `to-tickets` apply a `ready-for-agent` label. The setup skill
+  creates it only when upstream's `triage` is installed, which it is not here, so
+  create the label once per repo.
+- `improve-codebase-architecture`, `tdd` and `pr` read the `GLOSSARY.md` that
+  `domain-modeling` writes.
+- `retro` proposes a `CODING_STANDARDS.md`, which `mattpocock-code-review` reads.
+- `pr` copies its Summary guidance from humanlayer's `show-me` (see its
+  `CREDITS.md`), also vendored here. The two can be updated independently.
 
 ## `skills/anthropic-frontend-design`
 
@@ -94,352 +161,6 @@ Local overlay: the local skill and directory are renamed to
 it implicitly in both Claude Code and Codex.
 
 After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/grilling`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling
-- Ref: `main`
-- Upstream subdirectory: `skills/productivity/grilling`
-- Split commit: `590015edd2c4ce4faf05e48091d8df8ae5277f7d`
-- Mode: `--squash`
-- Local path: `skills/grilling`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-grilling FETCH_HEAD
-git subtree split -P skills/productivity/grilling -b tmp-mattpocock-grilling-split
-git switch -
-git subtree pull --prefix=skills/grilling . tmp-mattpocock-grilling-split --squash
-git branch -D tmp-mattpocock-skills-grilling tmp-mattpocock-grilling-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-The skill keeps upstream's default invocation, so models can invoke it
-implicitly in both Claude Code and Codex. All files are imported unchanged.
-
-## `skills/handoff`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff
-- Upstream: https://github.com/mattpocock/skills.git
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff
-- Ref: `main`
-- Upstream subdirectory: `skills/productivity/handoff`
-- Split commit: `acd8e4dae4d427aac01cd7aed96afe3f7478376b`
-- Mode: `--squash`
-- Local path: `skills/handoff`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git worktree add --detach /private/tmp/mattpocock-skills-handoff FETCH_HEAD
-git -C /private/tmp/mattpocock-skills-handoff subtree split -P skills/productivity/handoff HEAD -b tmp-mattpocock-handoff-split
-git subtree pull --prefix=skills/handoff /private/tmp/mattpocock-skills-handoff tmp-mattpocock-handoff-split --squash
-git worktree remove /private/tmp/mattpocock-skills-handoff
-git branch -D tmp-mattpocock-handoff-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-### Dependencies and packaging
-
-Reviewed at the imported upstream commit:
-
-- The subtree contains only `SKILL.md` and `agents/openai.yaml`. It has no
-  scripts, external assets, setup requirements, or required named skill
-  dependencies. Its suggested-skills section is chosen for the next task.
-- It is manual-only upstream in both Claude Code and Codex through
-  `disable-model-invocation: true` and
-  `policy.allow_implicit_invocation: false`. Both files are imported unchanged.
-- None of the existing local skills references `handoff`. It does not require
-  updating those skills or joining the Matt Pocock architecture update cohort.
-- Upstream's
-  [`ask-matt`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md)
-  router recommends handoffs into and out of prototype sessions. Upstream docs
-  also describe optional composition with
-  [`teach`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/docs/productivity/teach.md)
-  and
-  [`wayfinder`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/docs/engineering/wayfinder.md).
-  These are workflow recommendations, not shared-version constraints.
-- The upstream
-  [`mattpocock-skills` Claude Code plugin](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/.claude-plugin/plugin.json)
-  bundles `handoff` with the engineering and productivity skills. This subtree
-  imports just the standalone skill, without the plugin or companion skills.
-- Upstream also has a separate in-progress
-  [`claude-handoff`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/in-progress/claude-handoff/SKILL.md)
-  that launches a background Claude agent. It is neither a dependency of
-  `handoff` nor included in this import.
-
-## `skills/retro`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/retro
-- Upstream: https://github.com/mattpocock/skills.git
-- Imported from: `59db609eb1e18aaf59b63284d0e52255aff0c63c`
-- Permalink: https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/retro
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/retro`
-- Split commit: `796ead9f6f368553789d220f10de54b6428d5e95`
-- Mode: `--squash`
-- Local path: `skills/retro`
-
-This is a subtree of an upstream subdirectory and a member of the
-[Matt Pocock retro pair](#matt-pocock-retro-pair). Update it only with that
-cohort's procedure, together with `skills/writing-for-agents`.
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-### Dependencies and packaging
-
-Reviewed at the imported upstream commit:
-
-- The subtree contains only `SKILL.md` and `agents/openai.yaml`. It has no
-  scripts, external assets, or setup requirements. Both files are imported
-  unchanged.
-- It is manual-only upstream in both Claude Code and Codex through
-  `disable-model-invocation: true` and
-  `policy.allow_implicit_invocation: false`.
-- It requires `writing-for-agents`, which is vendored alongside it as
-  `skills/writing-for-agents`.
-- It assumes a review stage that reads a `CODING_STANDARDS.md`. No skill ships
-  that file; `retro` proposes creating it the first time it finds a
-  judgement-call rule. Upstream's
-  [`code-review`](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/code-review)
-  skill is the reviewer it most often tunes. That skill is not vendored here
-  and differs from Claude Code's built-in `/code-review`. This is a workflow
-  recommendation, not a shared-version constraint.
-- The upstream
-  [`mattpocock-skills` Claude Code plugin](https://github.com/mattpocock/skills/blob/59db609eb1e18aaf59b63284d0e52255aff0c63c/.claude-plugin/plugin.json)
-  bundles `retro` with the engineering and productivity skills. This subtree
-  imports just the standalone skill.
-
-## `skills/writing-for-agents`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents
-- Upstream: https://github.com/mattpocock/skills.git
-- Imported from: `59db609eb1e18aaf59b63284d0e52255aff0c63c`
-- Permalink: https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/productivity/writing-for-agents
-- Ref: `main`
-- Upstream subdirectory: `skills/productivity/writing-for-agents`
-- Split commit: `3bbd7f45e1f82a3846162d7c9134f00a55bc799f`
-- Mode: `--squash`
-- Local path: `skills/writing-for-agents`
-
-This is a subtree of an upstream subdirectory and a member of the
-[Matt Pocock retro pair](#matt-pocock-retro-pair). Update it only with that
-cohort's procedure, together with `skills/retro`.
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-### Dependencies and packaging
-
-Reviewed at the imported upstream commit:
-
-- The subtree contains `SKILL.md`, `SKILL-MECHANICS.md`, and
-  `agents/openai.yaml`. It has no scripts, external assets, setup
-  requirements, or named skill dependencies. All files are imported unchanged.
-- It keeps upstream's default invocation, so models can invoke it implicitly
-  in both Claude Code and Codex when creating or editing skills, `AGENTS.md`,
-  or `CLAUDE.md`.
-
-## `skills/domain-modeling`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/domain-modeling`
-- Split commit: `582e6306aedd28461f42fcc467570af95e7ff9e7`
-- Mode: `--squash`
-- Local path: `skills/domain-modeling`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-domain-modeling FETCH_HEAD
-git subtree split -P skills/engineering/domain-modeling -b tmp-mattpocock-domain-modeling-split
-git switch -
-git subtree pull --prefix=skills/domain-modeling . tmp-mattpocock-domain-modeling-split --squash
-git branch -D tmp-mattpocock-skills-domain-modeling tmp-mattpocock-domain-modeling-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/codebase-design`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/codebase-design`
-- Split commit: `d3da840d40e7a14b6c73850d51bc5b829ce743bb`
-- Mode: `--squash`
-- Local path: `skills/codebase-design`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-codebase-design FETCH_HEAD
-git subtree split -P skills/engineering/codebase-design -b tmp-mattpocock-codebase-design-split
-git switch -
-git subtree pull --prefix=skills/codebase-design . tmp-mattpocock-codebase-design-split --squash
-git branch -D tmp-mattpocock-skills-codebase-design tmp-mattpocock-codebase-design-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/grill-with-docs`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs
-- Imported from: `885e2ca4d842d139e9aef4e48d366c63cb1b8013`
-- Permalink: https://github.com/mattpocock/skills/tree/885e2ca4d842d139e9aef4e48d366c63cb1b8013/skills/engineering/grill-with-docs
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/grill-with-docs`
-- Split commit: `70b6090e254b07cf376a40033d44bcf6cff9fff4`
-- Mode: `--squash`
-- Local path: `skills/grill-with-docs`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-grill-with-docs FETCH_HEAD
-git subtree split -P skills/engineering/grill-with-docs -b tmp-mattpocock-grill-with-docs-split
-git switch -
-git subtree pull --prefix=skills/grill-with-docs . tmp-mattpocock-grill-with-docs-split --squash
-git branch -D tmp-mattpocock-skills-grill-with-docs tmp-mattpocock-grill-with-docs-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/improve-codebase-architecture`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/improve-codebase-architecture
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/improve-codebase-architecture`
-- Split commit: `59af8b64cfe317a4cf57189dcdbb71e5cc017172`
-- Mode: `--squash`
-- Local path: `skills/improve-codebase-architecture`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-improve-codebase-architecture FETCH_HEAD
-git subtree split -P skills/engineering/improve-codebase-architecture -b tmp-mattpocock-improve-codebase-architecture-split
-git switch -
-git subtree pull --prefix=skills/improve-codebase-architecture . tmp-mattpocock-improve-codebase-architecture-split --squash
-git branch -D tmp-mattpocock-skills-improve-codebase-architecture tmp-mattpocock-improve-codebase-architecture-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/tdd`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd
-- Imported from: `bbadaa631c37af594e5a05c9cefacd9956136b18`
-- Permalink: https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/tdd`
-- Split commit: `7841f0a69153634476053837f69294f3db6b187b`
-- Mode: `--squash`
-- Local path: `skills/tdd`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-tdd FETCH_HEAD
-git subtree split -P skills/engineering/tdd -b tmp-mattpocock-tdd-split
-git switch -
-git subtree pull --prefix=skills/tdd . tmp-mattpocock-tdd-split --squash
-git branch -D tmp-mattpocock-skills-tdd tmp-mattpocock-tdd-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-`tdd` reads the `GLOSSARY.md` that the
-[Matt Pocock architecture suite](#matt-pocock-architecture-suite) writes. It is
-not a cohort member, but update it alongside the suite so both use the same
-glossary file name.
-
-## `skills/prototype`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype
-- Imported from: `885e2ca4d842d139e9aef4e48d366c63cb1b8013`
-- Permalink: https://github.com/mattpocock/skills/tree/885e2ca4d842d139e9aef4e48d366c63cb1b8013/skills/engineering/prototype
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/prototype`
-- Split commit: `56dafec78765f00989c6075dc5393e9a49a4ae68`
-- Mode: `--squash`
-- Local path: `skills/prototype`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git switch -c tmp-mattpocock-skills-prototype FETCH_HEAD
-git subtree split -P skills/engineering/prototype -b tmp-mattpocock-prototype-split
-git switch -
-git subtree pull --prefix=skills/prototype . tmp-mattpocock-prototype-split --squash
-git branch -D tmp-mattpocock-skills-prototype tmp-mattpocock-prototype-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-## `skills/pr`
-
-- Source: https://github.com/mattpocock/skills/tree/main/skills/engineering/pr
-- Upstream: https://github.com/mattpocock/skills.git
-- Imported from: `5863806dd4e15c63174bee4e7515a4256792ecfa`
-- Permalink: https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/pr
-- Ref: `main`
-- Upstream subdirectory: `skills/engineering/pr`
-- Split commit: `f938d8e24360d25a1f21a27f138865c441a11688`
-- Mode: `--squash`
-- Local path: `skills/pr`
-
-This is a subtree of an upstream subdirectory, not the upstream repo root. To update it, split the upstream subdirectory first:
-
-```bash
-git fetch https://github.com/mattpocock/skills.git main
-git worktree add --detach /private/tmp/mattpocock-skills-pr FETCH_HEAD
-git -C /private/tmp/mattpocock-skills-pr subtree split -P skills/engineering/pr HEAD -b tmp-mattpocock-pr-split
-git subtree pull --prefix=skills/pr /private/tmp/mattpocock-skills-pr tmp-mattpocock-pr-split --squash
-git worktree remove /private/tmp/mattpocock-skills-pr
-git branch -D tmp-mattpocock-pr-split
-```
-
-After updating vendored code, refresh the commit, split commit, and permalink here and in `README.md`.
-
-### Dependencies and packaging
-
-Reviewed at the imported upstream commit:
-
-- The subtree contains `SKILL.md`, `CREDITS.md`, and `agents/openai.yaml`. It
-  has no scripts, external assets, setup requirements, or required named skill
-  dependencies.
-- It keeps upstream's default invocation, so models can invoke it implicitly
-  in both Claude Code and Codex when writing a PR body.
-
-Local overlay: the Evidence section's screenshot line in `SKILL.md` asks for
-screenshots of visual changes whenever tools allow, and to tell the user when
-no screenshot tool is available. Preserve that line after updates. All other
-files are imported unchanged.
-- Its Summary guidance is copied from humanlayer's `show-me` (see
-  `CREDITS.md`), which is also vendored here as `skills/show-me`. The content
-  is duplicated, not referenced, so the two can be updated independently.
-- It asks for domain language from `GLOSSARY.md`, the file the architecture
-  suite writes.
 
 ## `skills/show-me`
 
