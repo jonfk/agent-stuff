@@ -8,7 +8,7 @@ description: Standard GitHub issue labels. Use when creating or labelling a GitH
 | `bearings` | `0e8a16` | Where a project stands and what comes next |
 | `epic` | `fbca04` | Parent issue for a larger effort or feature |
 | `ready-for-agent` | `0052cc` | Fully specified and ready for an agent to pick up |
-| `ready-for-human` | `f66a0a` | Needs the user's decision, attention, or hands-on work |
+| `ready-for-human` | `f66a0a` | Needs a human's decision, attention, or hands-on work |
 | `wayfinder:map` | `5319e7` | Index of a multi-session planning effort |
 | `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`, `wayfinder:task` | `d4c5f9` | Wayfinder decision ticket |
 
