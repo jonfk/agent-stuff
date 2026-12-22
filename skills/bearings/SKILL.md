@@ -44,6 +44,6 @@ Write for the glance. Each section is a sentence or two in plain words about out
 
 ## Maintain it
 
-- **Create**: draft the body from the repo and the conversation, show it to the user, then publish it with the `bearings` label, creating the label if the tracker lacks it. If the user keeps a board named `Bearings` (a GitHub Project), add the new issue to it.
+- **Create**: draft the body from the repo and the conversation, show it to the user, then publish it with the `bearings` label, creating the label if the tracker lacks it (on GitHub, as the `issue-labels` skill defines it). If the user keeps a board named `Bearings` (a GitHub Project), add the new issue to it.
 - **Update**: re-read the issue right before writing, then rewrite the body in place. A finished Next becomes the new Last done. Done when every section describes today and the date says so.
 - **Close** it when the project is finished or shelved, so the open bearings are the active projects.
