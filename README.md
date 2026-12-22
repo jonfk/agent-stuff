@@ -1,9 +1,10 @@
 
 ## Skills
 
-The repository contains 23 tracked skills: 21 broadly useful skills under `skills/`
-and 2 host-specific variants under `skills-t3/` and `skills-non-t3/`. See
-[Installing skills](#installing-skills) for how each host selects them.
+The repository contains 31 tracked skills: 21 broadly useful skills under `skills/`,
+8 optional skills under `skills-wayfinder/`, and 2 host-specific variants under
+`skills-t3/` and `skills-non-t3/`. See [Installing skills](#installing-skills) for
+how each host selects them.
 
 Codex can invoke a skill implicitly when the task matches its `description`. A
 skill is manual-only in Codex when `agents/openai.yaml` sets
@@ -12,37 +13,13 @@ with `$skill-name`. "Implicit" means eligible for automatic selection, not that
 Codex will select it for every matching prompt. See the
 [official skill invocation documentation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills).
 
-### Matt Pocock architecture suite
+### Matt Pocock skills
 
-These skills form one cooperating architecture workflow imported directly from
-[`mattpocock/skills`](https://github.com/mattpocock/skills):
-
-- `improve-codebase-architecture` orchestrates the architecture review.
-- `codebase-design` supplies the deep-module vocabulary and design principles.
-- `domain-modeling` maintains the resulting domain language and decisions.
-- `grilling` drives the interactive design discussion.
-
-Treat these four skills as an **atomic update cohort**. They evolve together
-upstream and cross-reference one another, so update and review all four from the
-same upstream commit. Do not advance one member independently unless it is being
-intentionally separated and documented as a local fork. See
-[`SUBTREE.md`](SUBTREE.md) for the pinned upstream snapshot and update procedure.
-
-### Matt Pocock retro pair
-
-`retro` and `writing-for-agents` are imported together from
-[`mattpocock/skills`](https://github.com/mattpocock/skills):
-
-- `retro` reviews a coding session and proposes improvements to the agent's
-  environment: navigation pointers, automated checks, coding standards,
-  steering files, and tooling.
-- `writing-for-agents` is the style and structure reference for skills,
-  `AGENTS.md`, `CLAUDE.md`, and other documents agents consume.
-
-`retro` loads `writing-for-agents` on every run, so treat the pair as an
-**atomic update cohort** pinned to one upstream commit. It is independent of the
-architecture suite. See [`SUBTREE.md`](SUBTREE.md#matt-pocock-retro-pair) for the
-update procedure and dependency review.
+Eleven shared skills and the whole [wayfinder set](#optional-skill-sets) come from
+[`mattpocock/skills`](https://github.com/mattpocock/skills). They call each other
+by name, so they are one **atomic update group** pinned to one upstream commit:
+update them all together. [`SUBTREE.md`](SUBTREE.md#matt-pocock-skills) has the
+pin, the update command, the local overlays, and what depends on what.
 
 ### Shared skill inventory
 
@@ -50,35 +27,49 @@ update procedure and dependency review.
 | --- | --- | --- |
 | [`anthropic-frontend-design`](skills/anthropic-frontend-design) | Implicit | [anthropics/skills @ `3337550`](https://github.com/anthropics/skills/tree/33375500bcea98d610eb30ce10ac4e59b89c390d/skills/frontend-design); split `2aa4de6`; locally renamed |
 | [`bearings`](skills/bearings) | Implicit | Local |
-| [`codebase-design`](skills/codebase-design) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/codebase-design); split `d3da840` |
+| [`codebase-design`](skills/codebase-design) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design) |
 | [`create-design-doc`](skills/create-design-doc) | **Manual-only** | Local |
-| [`domain-modeling`](skills/domain-modeling) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/domain-modeling); split `582e630` |
+| [`domain-modeling`](skills/domain-modeling) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/domain-modeling) |
 | [`fix-with-subagents`](skills/fix-with-subagents) | **Manual-only** | Local |
 | [`git-create-commit`](skills/git-create-commit) | Implicit | Local |
 | [`git-propose-commit`](skills/git-propose-commit) | Implicit | Local |
 | [`git-reshape-history`](skills/git-reshape-history) | **Manual-only** | Local |
 | [`git-subtree`](skills/git-subtree) | Implicit | Local |
-| [`grill-with-docs`](skills/grill-with-docs) | **Manual-only** | [mattpocock/skills @ `885e2ca`](https://github.com/mattpocock/skills/tree/885e2ca4d842d139e9aef4e48d366c63cb1b8013/skills/engineering/grill-with-docs); split `70b6090` |
-| [`grilling`](skills/grilling) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grilling); split `590015e` |
-| [`handoff`](skills/handoff) | **Manual-only** | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff); split `acd8e4d` |
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture) | **Manual-only** | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/improve-codebase-architecture); split `59af8b6` |
-| [`pr`](skills/pr) | Implicit | [mattpocock/skills @ `5863806`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/pr); split `f938d8e` |
-| [`prototype`](skills/prototype) | Implicit | [mattpocock/skills @ `885e2ca`](https://github.com/mattpocock/skills/tree/885e2ca4d842d139e9aef4e48d366c63cb1b8013/skills/engineering/prototype); split `56dafec` |
-| [`retro`](skills/retro) | **Manual-only** | [mattpocock/skills @ `59db609`](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/retro); split `796ead9`; requires `writing-for-agents` |
+| [`grill-with-docs`](skills/grill-with-docs) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/grill-with-docs) |
+| [`grilling`](skills/grilling) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling) |
+| [`handoff`](skills/handoff) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff) |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture) |
+| [`pr`](skills/pr) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/pr); local overlay |
+| [`prototype`](skills/prototype) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype) |
+| [`retro`](skills/retro) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/retro) |
 | [`show-me`](skills/show-me) | **Manual-only** | [humanlayer/skills @ `ca7c808`](https://github.com/humanlayer/skills/tree/ca7c8088db69e315a8b2deea43820270457f8f3c/plugins/show-me/skills/show-me); split `e6bc310`; local manual-only policy |
-| [`tdd`](skills/tdd) | Implicit | [mattpocock/skills @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/tdd); split `7841f0a` |
-| [`writing-for-agents`](skills/writing-for-agents) | Implicit | [mattpocock/skills @ `59db609`](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/productivity/writing-for-agents); split `3bbd7f4` |
+| [`tdd`](skills/tdd) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd) |
+| [`writing-for-agents`](skills/writing-for-agents) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/writing-for-agents) |
 | [`yt-transcribe`](skills/yt-transcribe) | Implicit | Local |
 
 Vendored code subtree metadata and update notes live in [`SUBTREE.md`](SUBTREE.md).
 
-`handoff` is a standalone Matt Pocock skill that writes a conversation summary to
-the OS temporary directory, references existing artifacts, and suggests skills
-for the next agent. It has no required skill dependencies and can be updated
-independently of the architecture suite. Upstream also includes it in the
-`mattpocock-skills` Claude Code plugin; its router and documentation recommend it
-for moving between prototype, teaching, and planning sessions. See
-[`SUBTREE.md`](SUBTREE.md#skillshandoff) for the dependency and packaging review.
+### Optional skill sets
+
+A set is installed only on hosts whose profile lists its group. `skills-wayfinder`
+is on trial on `euclid`; its skills call into `skills`, so a profile that lists it
+must also list `skills`.
+
+| Skill | Codex invocation | Purpose | Origin |
+| --- | --- | --- | --- |
+| [`wayfinder`](skills-wayfinder/wayfinder) | **Manual-only** | Plans work too big for one session as a map of decision tickets | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/wayfinder) |
+| [`research`](skills-wayfinder/research) | Implicit | Answers a question from primary sources; resolves research tickets | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/research) |
+| [`setup-matt-pocock-skills`](skills-wayfinder/setup-matt-pocock-skills) | **Manual-only** | Writes a repo's issue tracker doc; run once per repo | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/setup-matt-pocock-skills) |
+| [`to-spec`](skills-wayfinder/to-spec) | **Manual-only** | Turns a cleared map or a conversation into a spec | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec) |
+| [`to-tickets`](skills-wayfinder/to-tickets) | **Manual-only** | Splits a spec into implementation tickets | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets) |
+| [`implement`](skills-wayfinder/implement) | **Manual-only** | Builds one ticket | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement); local overlay |
+| [`implement-spec`](skills-wayfinder/implement-spec) | **Manual-only** | Builds a whole spec with parallel agents | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement-spec); local overlay |
+| [`mattpocock-code-review`](skills-wayfinder/mattpocock-code-review) | Implicit | Reviews a diff against standards and spec | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review); local overlay |
+
+To use it: run `setup-matt-pocock-skills` once in the target repo, chart with
+`wayfinder <idea>`, then run `wayfinder <map>` once per ticket until nothing is
+left to decide. `to-spec` and `to-tickets` turn the finished map into work for
+`implement` or `implement-spec`.
 
 ### Host-specific skill variants
 
@@ -110,9 +101,10 @@ its profile selects. Harness-owned content, such as the Claude desktop app's
 `synced` folder, lives there too, outside the repo.
 
 - **Groups** are repo-root directories whose immediate children holding a
-  `SKILL.md` are skills: `skills` (shared), `skills-t3` (T3 Code hosts), and
-  `skills-non-t3` (other hosts). The subtree skills must stay under `skills/`,
-  since `git subtree` is pinned to their `skills/<name>` prefix.
+  `SKILL.md` are skills: `skills` (shared), `skills-wayfinder` (optional),
+  `skills-t3` (T3 Code hosts), and `skills-non-t3` (other hosts). A subtree skill
+  must stay at the path it was added under, since `git subtree` is pinned to that
+  prefix.
 - **[`profiles.yaml`](profiles.yaml)** maps each short hostname (`hostname -s`,
   lowercased) to the groups linked into its `claude` and `agents` targets;
   unlisted hosts use `default`. A skill name appearing in two groups for one

@@ -20,12 +20,15 @@ README = ROOT / "README.md"
 # README section heading => group directories whose skills it must document.
 GROUPS = {
     "Shared skill inventory": ["skills"],
+    "Optional skill sets": ["skills-wayfinder"],
     "Host-specific skill variants": ["skills-t3", "skills-non-t3"],
 }
 FRONTMATTER = re.compile(r"---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.S)
 INVENTORY_ROW = re.compile(r"\|\s*\[`([^`]+)`\]\(([^)]+)\)\s*\|")
 TOTALS = re.compile(
-    r"contains (\d+) tracked skills: (\d+) broadly useful skills.*?and (\d+) host-specific variants", re.S
+    r"contains (\d+) tracked skills: (\d+) broadly useful skills.*?(\d+) optional skills.*?"
+    r"and (\d+) host-specific variants",
+    re.S,
 )
 
 
@@ -139,25 +142,27 @@ def main() -> int:
                 )
 
     shared_count = len(manifests(GROUPS["Shared skill inventory"]))
+    optional_count = len(manifests(GROUPS["Optional skill sets"]))
     variant_count = len(manifests(GROUPS["Host-specific skill variants"]))
+    total_count = shared_count + optional_count + variant_count
     totals = TOTALS.search(readme)
     if totals:
         documented_counts = [int(count) for count in totals.groups()]
-        actual_counts = [shared_count + variant_count, shared_count, variant_count]
+        actual_counts = [total_count, shared_count, optional_count, variant_count]
         if documented_counts != actual_counts:
             errors.append(
                 f"README.md: documents skill totals {'/'.join(map(str, documented_counts))}, "
                 f"expected {'/'.join(map(str, actual_counts))}"
             )
     else:
-        errors.append("README.md: missing tracked/shared/variant skill totals")
+        errors.append("README.md: missing tracked/shared/optional/variant skill totals")
 
     if errors:
         print("\n".join(f"- {error}" for error in errors), file=sys.stderr)
         return 1
     print(
-        f"Skill inventory is current: {shared_count + variant_count} skills "
-        f"({shared_count} shared, {variant_count} host-specific variants)."
+        f"Skill inventory is current: {total_count} skills "
+        f"({shared_count} shared, {optional_count} optional, {variant_count} host-specific variants)."
     )
     return 0
 

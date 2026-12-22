@@ -14,10 +14,12 @@ default:
   agents: [skills]
 
 # Hosts running T3 Code: the council orchestrates members through T3 Code.
+# skills-wayfinder is an optional set on trial on euclid; list it for another
+# host to install it there.
 hosts:
   euclid:
-    claude: [skills, skills-t3]
-    agents: [skills, skills-t3]
+    claude: [skills, skills-t3, skills-wayfinder]
+    agents: [skills, skills-t3, skills-wayfinder]
   prim:
     claude: [skills, skills-t3]
     agents: [skills, skills-t3]
