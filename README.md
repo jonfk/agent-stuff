@@ -1,7 +1,7 @@
 
 ## Skills
 
-The repository contains 31 tracked skills: 21 broadly useful skills under `skills/`,
+The repository contains 32 tracked skills: 22 broadly useful skills under `skills/`,
 8 optional skills under `skills-wayfinder/`, and 2 host-specific variants under
 `skills-t3/` and `skills-non-t3/`. See [Installing skills](#installing-skills) for
 how each host selects them.
@@ -39,6 +39,7 @@ pin, the update command, the local overlays, and what depends on what.
 | [`grilling`](skills/grilling) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling) |
 | [`handoff`](skills/handoff) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff) |
 | [`improve-codebase-architecture`](skills/improve-codebase-architecture) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture) |
+| [`issue-labels`](skills/issue-labels) | Implicit | Local |
 | [`pr`](skills/pr) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/pr); local overlay |
 | [`prototype`](skills/prototype) | Implicit | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype) |
 | [`retro`](skills/retro) | **Manual-only** | [mattpocock/skills @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/retro) |
